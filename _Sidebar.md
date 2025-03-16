@@ -8,7 +8,7 @@
 - [🔍 크롤링 방식](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%ED%81%AC%EB%A1%A4%EB%A7%81-%EB%B0%A9%EC%8B%9D)  
 
 ### **📡 API 문서**  
-- [🚀 API 엔드포인트](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/API-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8)  
+- [📡 API 엔드포인트](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/API-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8)  
 
 ### **⚙️ 개발 및 기술 스택**  
 - [🛠️ 사용 기술](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EC%82%AC%EC%9A%A9-%EA%B8%B0%EC%88%A0)  

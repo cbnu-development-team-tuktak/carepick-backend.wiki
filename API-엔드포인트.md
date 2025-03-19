@@ -57,12 +57,13 @@ http://localhost:8080/api/doctors?page=0&size=5
 --- 
 
 ### 🔨 테스트 API
-#### 🗺️ 카카오맵 API
-| HTTP Method | 엔드포인트 | 설명 |
-|------------|-----------|------|
-| `GET` | `/api/test/coordinate?address={주소}` | 주소를 기반으로 좌표 변환 (위도/경도) |
 
-**특정 주소 좌표 조회**
+#### 🗺️ 네이버 Geocode API (주소 기반 좌표 조회)
+
+| HTTP Method | 엔드포인트                              | 설명                                |
+|-------------|-----------------------------------------|-------------------------------------|
+| `GET`       | `/api/test/geocode/hospital?hospitalName={병원명}` | 병원명을 기반으로 좌표 정보(Geocode) 조회 |
+
+**병원명으로 좌표 조회 예시**
 ```bash
-http://localhost:8080/api/test/coordinate?address=서울 강남구 논현로 839
-```
+http://localhost:8080/api/test/geocode/hospital?hospitalName=베이드의원

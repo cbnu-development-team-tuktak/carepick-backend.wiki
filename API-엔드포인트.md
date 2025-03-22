@@ -58,12 +58,13 @@ http://localhost:8080/api/doctors?page=0&size=5
 
 ### 🔨 테스트 API
 
-#### 🗺️ 네이버 Geocode API (주소 기반 좌표 조회)
+#### 🖼️ 병원 이미지 테스트 API (네이버 이미지 검색 기반)
 
-| HTTP Method | 엔드포인트                              | 설명                                |
-|-------------|-----------------------------------------|-------------------------------------|
-| `GET`       | `/api/test/geocode/hospital?hospitalName={병원명}` | 병원명을 기반으로 좌표 정보(Geocode) 조회 |
+| HTTP Method | 엔드포인트                                                | 설명                                                   |
+|-------------|-----------------------------------------------------------|--------------------------------------------------------|
+| `GET`       | `/api/test/place/images?hospitalName={병원명}`           | 병원명을 기반으로 네이버 이미지 검색 결과에서 이미지 URL 크롤링 |
 
-**병원명으로 좌표 조회 예시**
+**병원 이미지 테스트 예시**
 ```bash
-http://localhost:8080/api/test/geocode/hospital?hospitalName=베이드의원
+http://localhost:8080/api/test/place/images?hospitalName=베이드의원
+```

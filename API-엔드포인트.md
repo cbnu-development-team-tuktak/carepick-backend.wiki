@@ -17,6 +17,23 @@ http://localhost:8080/api/crawl/hospital/save-all
 ```
 ---
 
+### 🏷️ 진료과 API
+
+| HTTP Method | 엔드포인트                      | 설명                                      |
+|-------------|----------------------------------|-------------------------------------------|
+| `GET`       | `/api/specialties/initialize`    | 초기 진료과 리스트를 데이터베이스에 저장 |
+| `GET`       | `/api/specialties`               | 모든 진료과 목록 조회                     |
+
+**진료과 초기화 예시**
+```bash
+http://localhost:8080/api/specialties/initialize
+```
+
+**진료과 전체 조회 예시**
+```bash
+http://localhost:8080/api/specialties
+```
+
 ### 📊 데이터 조회 API
 
 #### 🏥 병원 정보 API

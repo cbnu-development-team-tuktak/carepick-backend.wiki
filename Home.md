@@ -18,8 +18,8 @@
 - [📊 데이터베이스 구조](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/데이터베이스-구조)  
 - [🔍 크롤링 방식](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/크롤링-방식)  
 
-### **🔛 외부 API 연동**  
-- [🗺️ 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/주소-좌표-변환)
+### **💿 외부 API 연동**  
+- [🔛 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/주소-좌표-변환)
 
 ### **📡 API 문서**  
 - [📡 API 엔드포인트](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/API-엔드포인트)  

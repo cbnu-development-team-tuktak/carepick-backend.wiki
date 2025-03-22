@@ -19,6 +19,8 @@ MySQL에 접속한 후, callrapport 데이터베이스 선택
 USE callrapport;
 ```
 
+--- 
+
 ### 3. 테이블 확인
 현재 데이터베이스에 존재하는 테이블 확인
 ```sql
@@ -46,4 +48,34 @@ SHOW TABLES;
 | user_favortie_hospitals   | // 오타로 생성된 테이블 (확인 및 삭제 예정)
 | users                     | // 사용자 계정 정보
 +---------------------------+
+```
+
+--- 
+
+### 4. 테이블 삭제
+
+모든 테이블을 삭제하려면 외래 키 제약 조건을 비활성화한 후 DROP 명령어를 실행한다.
+
+```sql
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS additional_info;
+DROP TABLE IF EXISTS careers;
+DROP TABLE IF EXISTS doctor_careers;
+DROP TABLE IF EXISTS doctor_education_licenses;
+DROP TABLE IF EXISTS doctor_specialties;
+DROP TABLE IF EXISTS doctors;
+DROP TABLE IF EXISTS education_licenses;
+DROP TABLE IF EXISTS hospital_additional_info;
+DROP TABLE IF EXISTS hospital_doctors;
+DROP TABLE IF EXISTS hospital_images;
+DROP TABLE IF EXISTS hospital_specialties;
+DROP TABLE IF EXISTS hospitals;
+DROP TABLE IF EXISTS images;
+DROP TABLE IF EXISTS specialties;
+DROP TABLE IF EXISTS user_favorite_hospitals;
+DROP TABLE IF EXISTS user_favortie_hospitals; -- 오타로 생성된 테이블 (확인 및 삭제 예정)
+DROP TABLE IF EXISTS users;
+
+SET FOREIGN_KEY_CHECKS = 1;
 ```

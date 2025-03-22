@@ -17,7 +17,9 @@ http://localhost:8080/api/crawl/hospital/save-all
 ```
 ---
 
-### 🏷️ 진료과 API
+### 📊 엔티티 관련 API
+
+#### 🏷️ 진료과 API
 
 | HTTP Method | 엔드포인트                      | 설명                                      |
 |-------------|----------------------------------|-------------------------------------------|
@@ -33,8 +35,6 @@ http://localhost:8080/api/specialties/initialize
 ```bash
 http://localhost:8080/api/specialties
 ```
-
-### 📊 데이터 조회 API
 
 #### 🏥 병원 정보 API
 | HTTP Method | 엔드포인트 | 설명 |

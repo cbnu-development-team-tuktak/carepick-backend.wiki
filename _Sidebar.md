@@ -15,3 +15,6 @@
 
 ### **⚙️ 개발 및 기술 스택**  
 - [🛠️ 사용 기술](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EC%82%AC%EC%9A%A9-%EA%B8%B0%EC%88%A0)  
+
+### **💬 기타**
+- [❓ 자주 묻는 질문 (Q&A)](https://github.com/.../wiki/자주-묻는-질문-(Q&A))

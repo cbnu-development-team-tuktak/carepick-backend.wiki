@@ -3,6 +3,9 @@
 ### **📌 개요**  
 - [✏️ 프로젝트 개요](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)  
 
+### **🧪테스트 및 검증**
+- [테스트 전략 및 기준]()
+- [테스트 케이스 모음]()
 ### **🔍 데이터 및 크롤링**  
 - [📊 데이터베이스 구조](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EA%B5%AC%EC%A1%B0)  
 - [🔍 크롤링 방식](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%ED%81%AC%EB%A1%A4%EB%A7%81-%EB%B0%A9%EC%8B%9D)  

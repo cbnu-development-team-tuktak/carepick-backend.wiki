@@ -239,15 +239,27 @@ Content-Type: application/json
 
 ---
 
-### 🔨 테스트 API
+### 🔨 테스트 관련 API
+#### 🧪 테스트 API
 
-#### 🖼️ 병원 이미지 테스트 API (네이버 이미지 검색 기반)
+| HTTP Method | 엔드포인트                                               | 설명                                               |
+|-------------|----------------------------------------------------------|----------------------------------------------------|
+| `GET`       | `/api/test/place/images?hospitalName={병원명}`          | 병원명을 기반으로 네이버 이미지 크롤링 테스트     |
+| `GET`       | `/api/test/symptoms`                                     | 증상 텍스트로부터 주요 증상 키워드 추출 테스트     |
+| `GET`       | `/api/test/specialties`                                  | 질병명 + 증상 키워드를 기반으로 진료과 추출 테스트 |
 
-| HTTP Method | 엔드포인트                                                | 설명                                                   |
-|-------------|-----------------------------------------------------------|--------------------------------------------------------|
-| `GET`       | `/api/test/place/images?hospitalName={병원명}`           | 병원명을 기반으로 네이버 이미지 검색 결과에서 이미지 URL 크롤링 |
-
-**병원 이미지 테스트 예시**
+**병원 이미지 테스트**
 ```bash
 http://localhost:8080/api/test/place/images?hospitalName=베이드의원
 ```
+
+**증상 키워드 추출 테스트**
+```bash
+http://localhost:8080/api/test/symptoms
+```
+
+**진료과 추출 테스트**
+```bash
+http://localhost:8080/api/test/specialties
+```
+

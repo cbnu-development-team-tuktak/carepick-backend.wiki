@@ -218,6 +218,27 @@ http://localhost:8080/api/geolocation?address=서울 강남구
 
 ---
 
+### 🩺 자가진단 관련 API
+#### 🩺 자가진단 API
+
+| HTTP Method | 엔드포인트                         | 설명                            |
+|-------------|------------------------------------|---------------------------------|
+| `POST`      | `/api/self-diagnosis/keywords`     | 증상 키워드 기반 자가진단 수행 |
+
+**자가진단 요청 (POST)**
+```bash
+POST http://localhost:8080/api/self-diagnosis/keywords
+Content-Type: application/json
+
+[
+  "기침",
+  "두통",
+  "열"
+]
+```
+
+---
+
 ### 🔨 테스트 API
 
 #### 🖼️ 병원 이미지 테스트 API (네이버 이미지 검색 기반)

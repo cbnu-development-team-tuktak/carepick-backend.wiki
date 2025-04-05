@@ -3,7 +3,23 @@
 ### 🔍 크롤링 API
 
 #### 🩻 질병 크롤링 API
-(추후 작성 예정)
+
+| HTTP Method | 엔드포인트                         | 설명                                           |
+|-------------|------------------------------------|------------------------------------------------|
+| `GET`       | `/api/crawl/disease/links`        | 질병 링크(이름 + URL + 신체계통) 크롤링        |
+| `GET`       | `/api/crawl/disease/save-all`     | 전체 질병 상세 정보 크롤링 후 DB 저장          |
+
+**질병 링크 크롤링 테스트**
+```bash
+http://localhost:8080/api/crawl/disease/links
+```
+
+**질병 상세 저장 실행**
+```bash
+http://localhost:8080/api/crawl/disease/save-all
+````
+
+---
 
 #### 🏥 병원 크롤링 API
 | HTTP Method | 엔드포인트 | 설명 |
@@ -21,57 +37,186 @@ http://localhost:8080/api/crawl/hospital/save-all
 
 #### 🏷️ 진료과 API
 
-| HTTP Method | 엔드포인트                      | 설명                                      |
-|-------------|----------------------------------|-------------------------------------------|
-| `GET`       | `/api/specialties/initialize`    | 초기 진료과 리스트를 데이터베이스에 저장 |
-| `GET`       | `/api/specialties`               | 모든 진료과 목록 조회                     |
+| HTTP Method | 엔드포인트         | 설명                      |
+|-------------|--------------------|---------------------------|
+| `GET`       | `/api/specialties` | 전체 진료과 목록 조회     |
 
-**진료과 초기화 예시**
-```bash
-http://localhost:8080/api/specialties/initialize
-```
-
-**진료과 전체 조회 예시**
+**전체 진료과 조회**
 ```bash
 http://localhost:8080/api/specialties
 ```
 
+---
+
 #### 🏥 병원 정보 API
-| HTTP Method | 엔드포인트 | 설명 |
-|------------|-----------|------|
-| `GET` | `/api/hospitals/search?keyword={병원명}&page={페이지}&size={개수}` | 병원명으로 병원 검색 (페이징 지원) |
-| `GET` | `/api/hospitals/search/address?keyword={주소}&page={페이지}&size={개수}` | 주소 기반 병원 검색 (페이징 지원) |
-| `GET` | `/api/hospitals?page={페이지}&size={개수}` | 모든 병원 목록 조회 (페이징 지원) |
 
-**특정 병원 검색**
+| HTTP Method | 엔드포인트                                                    | 설명                                      |
+|-------------|---------------------------------------------------------------|-------------------------------------------|
+| `GET`       | `/api/hospitals/count`                                        | 병원 데이터 개수 조회                     |
+| `GET`       | `/api/hospitals/search?keyword={병원명}&page=0&size=10`       | 병원명으로 검색 (페이징 지원)             |
+| `GET`       | `/api/hospitals/search/address?keyword={주소}&page=0&size=10` | 주소 기반 병원 검색 (페이징 지원)         |
+| `GET`       | `/api/hospitals?page=0&size=10`                               | 전체 병원 목록 조회 (페이징 지원)         |
+| `GET`       | `/api/hospitals/{id}`                                         | 특정 병원 ID로 병원 정보 조회             |
+
+**병원 개수 조회**
 ```bash
-http://localhost:8080/api/hospitals/search?keyword=삼성병원&page=0&size=10
-```
-**특정 주소 포함 병원 검색**
-```bash
-http://localhost:8080/api/hospitals/search/address?keyword=서울 강남구&page=0&size=10
-```
-**모든 병원 목록 조회**
-```bash
-http://localhost:8080/api/hospitals?page=0&size=5
+http://localhost:8080/api/hospitals/count
 ```
 
-#### 👨‍⚕️ 의사 정보 API
-| HTTP Method | 엔드포인트 | 설명 |
-|------------|-----------|------|
-| `GET` | `/api/doctors/search?keyword={의사명}&page={페이지}&size={개수}` | 의사 이름으로 검색 (페이징 지원) |
-| `GET` | `/api/doctors?page={페이지}&size={개수}` | 모든 의사 목록 조회 (페이징 지원) |
-
-**특정 의사 검색**
+**병원명으로 검색**
 ```bash
-http://localhost:8080/api/doctors/search?keyword=김철수&page=0&size=5
+http://localhost:8080/api/hospitals/search?keyword=베이드의원&page=0&size=10
 ```
-**모든 의사 목록 조회**
+
+**주소로 병원 검색**
 ```bash
-http://localhost:8080/api/doctors?page=0&size=5
+http://localhost:8080/api/hospitals/search/address?keyword=강남&page=0&size=10
+```
+
+**전체 병원 목록 조회**
+```bash
+http://localhost:8080/api/hospitals?page=0&size=10
+```
+
+**병원 ID로 단일 병원 조회**
+```bash
+http://localhost:8080/api/hospitals/H0000238449
 ```
 
 --- 
+
+#### 👨‍⚕️ 의사 정보 API
+
+| HTTP Method | 엔드포인트                                     | 설명                                       |
+|-------------|------------------------------------------------|--------------------------------------------|
+| `GET`       | `/api/doctors/count`                           | 전체 의사 데이터 개수 조회                  |
+| `GET`       | `/api/doctors/search?keyword=이름&page=0&size=10` | 의사 이름으로 검색 (페이징 지원)           |
+| `GET`       | `/api/doctors?page=0&size=10`                  | 전체 의사 목록 조회 (페이징 지원)           |
+| `GET`       | `/api/doctors/{id}`                            | 특정 의사 정보 조회                         |
+
+**의사 개수 조회**
+```bash
+http://localhost:8080/api/doctors/count
+```
+
+**특정 의사 이름으로 검색**
+```bash
+http://localhost:8080/api/doctors/search?keyword=남호석&page=0&size=10
+```
+
+**전체 의사 목록 조회**
+```bash
+http://localhost:8080/api/doctors?page=0&size=10
+```
+
+**특정 의사 ID로 조회**
+```bash
+http://localhost:8080/api/doctors/U0000206325
+```
+
+--- 
+
+#### 🧾 불용어(stopword) API
+
+| HTTP Method | 엔드포인트              | 설명                              |
+|-------------|-------------------------|-----------------------------------|
+| `GET`       | `/api/stopwords`        | 전체 불용어 목록 조회             |
+| `GET`       | `/api/stopwords/initialize` | 불용어 데이터 초기화 및 저장       |
+
+**전체 불용어 조회**
+```bash
+http://localhost:8080/api/stopwords
+```
+
+**불용어 초기화**
+```bash
+http://localhost:8080/api/stopwords/initialize
+```
+
+--- 
+
+#### 🤒 증상 API
+
+| HTTP Method | 엔드포인트                                                          | 설명                                           |
+|-------------|---------------------------------------------------------------------|------------------------------------------------|
+| `GET`       | `/api/symptoms/count`                                               | 전체 증상 개수 조회                            |
+| `GET`       | `/api/symptoms`                                                     | 전체 증상 목록 조회 (페이징 지원)              |
+| `GET`       | `/api/symptoms/{id}`                                                | 단일 증상 조회                                 |
+| `GET`       | `/api/symptoms/filter?start=가&end=나&page=0&size=10`               | 특정 초성 범위로 증상 목록 조회 (페이징 지원)  |
+| `GET`       | `/api/symptoms/filter/count?start=가&end=나`                        | 특정 초성 범위로 증상 개수 조회                |
+| `DELETE`    | `/api/symptoms/{id}`                                                | 증상 삭제                                      |
+
+**전체 증상 개수 조회**
+```bash
+http://localhost:8080/api/symptoms/count
+```
+
+**전체 증상 목록 조회**
+```bash
+http://localhost:8080/api/symptoms?page=0&size=10
+```
+
+**단일 증상 조회**
+```bash
+http://localhost:8080/api/symptoms/1008
+```
+
+**초성 범위로 증상 목록 조회**
+```bash
+http://localhost:8080/api/symptoms/filter?start=가&end=나&page=0&size=10
+```
+
+**초성 범위로 증상 개수 조회**
+```bash
+http://localhost:8080/api/symptoms/filter/count?start=가&end=나
+```
+
+**증상 삭제**
+```bash
+http://localhost:8080/api/symptoms/1008
+```
+
+
+---
+
+#### 🧬 가공 질병 API
+
+| HTTP Method | 엔드포인트                          | 설명                                |
+|-------------|-------------------------------------|-------------------------------------|
+| `GET`       | `/api/diseases/processed/count`     | 전체 가공된 질병 데이터 개수 조회   |
+| `GET`       | `/api/diseases/processed`           | 가공된 질병 목록 조회 (페이징 지원) |
+| `GET`       | `/api/diseases/processed/{id}`      | 특정 가공 질병 데이터 조회          |
+
+**가공 질병 개수 조회**
+```bash
+http://localhost:8080/api/diseases/processed/count
+```
+
+**가공 질병 목록 조회**
+```bash
+http://localhost:8080/api/diseases/processed?page=0&size=10
+```
+
+**특정 질병 조회 (ID: 1)**
+```bash
+http://localhost:8080/api/diseases/processed/1
+```
+
+---
+
+### 🗺️ 지도 관련 API
+#### 📍 좌표 변환 API
+
+| HTTP Method | 엔드포인트         | 설명                                 |
+|-------------|--------------------|--------------------------------------|
+| `GET`       | `/api/geolocation` | 주소를 통해 위도/경도 좌표 반환      |
+
+**주소 → 좌표 변환 요청**
+```bash
+http://localhost:8080/api/geolocation?address=서울 강남구
+```
+
+---
 
 ### 🔨 테스트 API
 

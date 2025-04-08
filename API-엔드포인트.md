@@ -50,37 +50,49 @@ http://localhost:8080/api/specialties
 
 #### 🏥 병원 정보 API
 
-| HTTP Method | 엔드포인트                                                    | 설명                                      |
-|-------------|---------------------------------------------------------------|-------------------------------------------|
-| `GET`       | `/api/hospitals/count`                                        | 병원 데이터 개수 조회                     |
-| `GET`       | `/api/hospitals/search?keyword={병원명}&page=0&size=10`       | 병원명으로 검색 (페이징 지원)             |
-| `GET`       | `/api/hospitals/search/address?keyword={주소}&page=0&size=10` | 주소 기반 병원 검색 (페이징 지원)         |
-| `GET`       | `/api/hospitals?page=0&size=10`                               | 전체 병원 목록 조회 (페이징 지원)         |
-| `GET`       | `/api/hospitals/{id}`                                         | 특정 병원 ID로 병원 정보 조회             |
+| HTTP Method | 엔드포인트                                                                                      | 설명                                                                 |
+|-------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| `GET`       | `/api/hospitals/count`                                                                          | 병원 데이터 개수 조회                                                |
+| `GET`       | `/api/hospitals/search?keyword={병원명}&page=0&size=10`                                         | 병원명으로 검색 (페이징 지원)                                       |
+| `GET`       | `/api/hospitals/search/address?keyword={주소}&page=0&size=10`                                   | 주소 기반 병원 검색 (페이징 지원)                                   |
+| `GET`       | `/api/hospitals?page=0&size=10`                                                                 | 전체 병원 목록 조회 (페이징 지원)                                   |
+| `GET`       | `/api/hospitals/{id}`                                                                           | 특정 병원 ID로 병원 정보 조회                                       |
+| `GET`       | `/api/hospitals/distance?lat={위도}&lng={경도}&page=0&size=10`                                  | 위치 기반으로 거리 순 병원 검색                                     |
+| `GET`       | `/api/hospitals/filter?lat={위도}&lng={경도}&distance={거리(m)}&specialties=피부과&sortBy=name&page=0&size=10` | 진료과 필터 + 거리 제한 + 정렬 기준으로 병원 검색 (복합 조건 검색) |
 
 **병원 개수 조회**
-```bash
+```
 http://localhost:8080/api/hospitals/count
 ```
 
 **병원명으로 검색**
-```bash
+```
 http://localhost:8080/api/hospitals/search?keyword=베이드의원&page=0&size=10
 ```
 
 **주소로 병원 검색**
-```bash
+```
 http://localhost:8080/api/hospitals/search/address?keyword=강남&page=0&size=10
 ```
 
 **전체 병원 목록 조회**
-```bash
+```
 http://localhost:8080/api/hospitals?page=0&size=10
 ```
 
 **병원 ID로 단일 병원 조회**
-```bash
+```
 http://localhost:8080/api/hospitals/H0000238449
+```
+
+**위치 기반 병원 정렬 (거리순)**
+```
+http://localhost:8080/api/hospitals/distance?lat=37.4979&lng=127.0276&page=0&size=10
+```
+
+**거리 + 진료과 필터 + 정렬 기준 검색**
+```
+http://localhost:8080/api/hospitals/filter?lat=37.4979&lng=127.0276&distance=5000&specialties=피부과&sortBy=distance&page=0&size=10
 ```
 
 --- 

@@ -3,7 +3,7 @@
 ### 1. MySQL 클라이언트로 접속하기
 다음 명령어를 통해 MySQL DB 접속 가능
 ```bash
-mysql -h callrapport.cxu4scag8p2u.ap-northeast-2.rds.amazonaws.com -P 3306 -u admin -p
+mysql -h carepick.cxu4scag8p2u.ap-northeast-2.rds.amazonaws.com -P 3306 -u admin -p
 ```
 
 비밀번호는 `application.properties` 파일에서 확인 가능  

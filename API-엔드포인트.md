@@ -160,5 +160,22 @@ http://localhost:8080/api/geolocation?address=서울 강남구
 
 ---
 
+### 💾 백업 관리 API
+
+#### 🗂️ DB 백업 관리 API
+| HTTP Method | 엔드포인트               | 설명                               |
+|-------------|--------------------------|------------------------------------|
+| `GET`       | `/api/backup/files`      | 백업된 `.sql` 파일 목록 반환        |
+| `GET`       | `/api/backup/database`   | 전체 데이터베이스를 `.sql`로 백업   |
+
+**백업 파일 목록 조회**
+```bash
+http://localhost:8080/api/backup/files
+```
+
+**전체 DB 백업 요청**
+```bash
+http://localhost:8080/api/backup/database
+```
 
 

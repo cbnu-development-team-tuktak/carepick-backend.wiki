@@ -2,25 +2,6 @@
 
 ### 🔍 크롤링 API
 
-#### 🩻 질병 크롤링 API
-
-| HTTP Method | 엔드포인트                         | 설명                                           |
-|-------------|------------------------------------|------------------------------------------------|
-| `GET`       | `/api/crawl/disease/links`        | 질병 링크(이름 + URL + 신체계통) 크롤링        |
-| `GET`       | `/api/crawl/disease/save-all`     | 전체 질병 상세 정보 크롤링 후 DB 저장          |
-
-**질병 링크 크롤링 테스트**
-```bash
-http://localhost:8080/api/crawl/disease/links
-```
-
-**질병 상세 저장 실행**
-```bash
-http://localhost:8080/api/crawl/disease/save-all
-````
-
----
-
 #### 🏥 병원 크롤링 API
 | HTTP Method | 엔드포인트 | 설명 |
 |------------|-----------|------|
@@ -128,94 +109,6 @@ http://localhost:8080/api/doctors/U0000206325
 
 --- 
 
-#### 🧾 불용어(stopword) API
-
-| HTTP Method | 엔드포인트              | 설명                              |
-|-------------|-------------------------|-----------------------------------|
-| `GET`       | `/api/stopwords`        | 전체 불용어 목록 조회             |
-| `GET`       | `/api/stopwords/initialize` | 불용어 데이터 초기화 및 저장       |
-
-**전체 불용어 조회**
-```bash
-http://localhost:8080/api/stopwords
-```
-
-**불용어 초기화**
-```bash
-http://localhost:8080/api/stopwords/initialize
-```
-
---- 
-
-#### 🤒 증상 API
-
-| HTTP Method | 엔드포인트                                                          | 설명                                           |
-|-------------|---------------------------------------------------------------------|------------------------------------------------|
-| `GET`       | `/api/symptoms/count`                                               | 전체 증상 개수 조회                            |
-| `GET`       | `/api/symptoms`                                                     | 전체 증상 목록 조회 (페이징 지원)              |
-| `GET`       | `/api/symptoms/{id}`                                                | 단일 증상 조회                                 |
-| `GET`       | `/api/symptoms/filter?start=가&end=나&page=0&size=10`               | 특정 초성 범위로 증상 목록 조회 (페이징 지원)  |
-| `GET`       | `/api/symptoms/filter/count?start=가&end=나`                        | 특정 초성 범위로 증상 개수 조회                |
-| `DELETE`    | `/api/symptoms/{id}`                                                | 증상 삭제                                      |
-
-**전체 증상 개수 조회**
-```bash
-http://localhost:8080/api/symptoms/count
-```
-
-**전체 증상 목록 조회**
-```bash
-http://localhost:8080/api/symptoms?page=0&size=10
-```
-
-**단일 증상 조회**
-```bash
-http://localhost:8080/api/symptoms/1008
-```
-
-**초성 범위로 증상 목록 조회**
-```bash
-http://localhost:8080/api/symptoms/filter?start=가&end=나&page=0&size=10
-```
-
-**초성 범위로 증상 개수 조회**
-```bash
-http://localhost:8080/api/symptoms/filter/count?start=가&end=나
-```
-
-**증상 삭제**
-```bash
-http://localhost:8080/api/symptoms/1008
-```
-
-
----
-
-#### 🧬 가공 질병 API
-
-| HTTP Method | 엔드포인트                          | 설명                                |
-|-------------|-------------------------------------|-------------------------------------|
-| `GET`       | `/api/diseases/processed/count`     | 전체 가공된 질병 데이터 개수 조회   |
-| `GET`       | `/api/diseases/processed`           | 가공된 질병 목록 조회 (페이징 지원) |
-| `GET`       | `/api/diseases/processed/{id}`      | 특정 가공 질병 데이터 조회          |
-
-**가공 질병 개수 조회**
-```bash
-http://localhost:8080/api/diseases/processed/count
-```
-
-**가공 질병 목록 조회**
-```bash
-http://localhost:8080/api/diseases/processed?page=0&size=10
-```
-
-**특정 질병 조회 (ID: 1)**
-```bash
-http://localhost:8080/api/diseases/processed/1
-```
-
----
-
 ### 🗂️ 행정구역 API
 
 | HTTP Method | 엔드포인트                                               | 설명                                                     |
@@ -267,48 +160,5 @@ http://localhost:8080/api/geolocation?address=서울 강남구
 
 ---
 
-### 🩺 자가진단 관련 API
-#### 🩺 자가진단 API
 
-| HTTP Method | 엔드포인트                         | 설명                            |
-|-------------|------------------------------------|---------------------------------|
-| `POST`      | `/api/self-diagnosis/keywords`     | 증상 키워드 기반 자가진단 수행 |
-
-**자가진단 요청 (POST)**
-```bash
-POST http://localhost:8080/api/self-diagnosis/keywords
-Content-Type: application/json
-
-[
-  "기침",
-  "두통",
-  "열"
-]
-```
-
----
-
-### 🔨 테스트 관련 API
-#### 🧪 테스트 API
-
-| HTTP Method | 엔드포인트                                               | 설명                                               |
-|-------------|----------------------------------------------------------|----------------------------------------------------|
-| `GET`       | `/api/test/place/images?hospitalName={병원명}`          | 병원명을 기반으로 네이버 이미지 크롤링 테스트     |
-| `GET`       | `/api/test/symptoms`                                     | 증상 텍스트로부터 주요 증상 키워드 추출 테스트     |
-| `GET`       | `/api/test/specialties`                                  | 질병명 + 증상 키워드를 기반으로 진료과 추출 테스트 |
-
-**병원 이미지 테스트**
-```bash
-http://localhost:8080/api/test/place/images?hospitalName=베이드의원
-```
-
-**증상 키워드 추출 테스트**
-```bash
-http://localhost:8080/api/test/symptoms
-```
-
-**진료과 추출 테스트**
-```bash
-http://localhost:8080/api/test/specialties
-```
 

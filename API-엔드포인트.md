@@ -108,6 +108,79 @@ http://localhost:8080/api/doctors/U0000206325
 ```
 
 --- 
+#### 🦠 질병 API
+
+| HTTP Method | 엔드포인트                                      | 설명                                |
+|-------------|--------------------------------------------------|-------------------------------------|
+| `GET`       | `/api/diseases`                                  | 전체 질병 목록 조회 (페이징 지원)   |
+| `GET`       | `/api/diseases/search/name`                      | 질병명으로 검색                     |
+| `GET`       | `/api/diseases/search/category`                  | 분류명으로 검색                     |
+| `GET`       | `/api/diseases/search/body-system`               | 신체계통명으로 검색                 |
+| `GET`       | `/api/diseases/search/specialty`                 | 진료과명으로 검색                   |
+
+**전체 질병 목록 조회**
+```bash
+http://localhost:8080/api/diseases?page=0&size=20
+```
+
+**질병명으로 검색**
+```bash
+http://localhost:8080/api/diseases/search/name?name=감기&page=0&size=20
+```
+
+**분류명으로 검색**
+```bash
+http://localhost:8080/api/diseases/search/category?category=호흡기계&page=0&size=20
+```
+
+**신체계통명으로 검색**
+```bash
+http://localhost:8080/api/diseases/search/body-system?system=소화기&page=0&size=20
+```
+
+**진료과명으로 검색**
+```bash
+http://localhost:8080/api/diseases/search/specialty?specialty=내과&page=0&size=20
+```
+
+---
+
+#### 🗂️ 행정구역 API
+
+| HTTP Method | 엔드포인트                                               | 설명                                                     |
+|-------------|----------------------------------------------------------|----------------------------------------------------------|
+| `GET`       | `/api/administrative-regions`                            | 전체 행정구역 목록 조회 (페이징 지원)                   |
+| `GET`       | `/api/administrative-regions/sido?sido=경기도&page=0&size=10` | 시도명으로 검색 (페이징 지원)                        |
+| `GET`       | `/api/administrative-regions/sgg?sgg=김해시&page=0&size=10`   | 시군구명으로 검색 (페이징 지원)                      |
+| `GET`       | `/api/administrative-regions/umd?umd=고덕동&page=0&size=10`   | 읍면동명으로 검색 (페이징 지원)                      |
+| `GET`       | `/api/administrative-regions/ri?ri=서리&page=0&size=10`       | 리명으로 검색 (페이징 지원)                          |
+
+**전체 조회**
+```
+http://localhost:8080/api/administrative-regions?page=0&size=10
+```
+
+**시도명으로 검색**
+```
+http://localhost:8080/api/administrative-regions/sido?sido=경기도&page=0&size=10
+```
+
+**시군구명으로 검색**
+```
+http://localhost:8080/api/administrative-regions/sgg?sgg=김해시&page=0&size=10
+```
+
+**읍면동명으로 검색**
+```
+http://localhost:8080/api/administrative-regions/umd?umd=고덕동&page=0&size=10
+```
+
+**리명으로 검색**
+```
+http://localhost:8080/api/administrative-regions/ri?ri=서리&page=0&size=10
+```
+
+---
 
 ### 🩺 자가진단 API
 #### 🦠 질병 예측
@@ -144,44 +217,6 @@ Content-Type: application/json
 
 "속이 메스껍고 열이 납니다"
 ```
-
----
-
-### 🗂️ 행정구역 API
-
-| HTTP Method | 엔드포인트                                               | 설명                                                     |
-|-------------|----------------------------------------------------------|----------------------------------------------------------|
-| `GET`       | `/api/administrative-regions`                            | 전체 행정구역 목록 조회 (페이징 지원)                   |
-| `GET`       | `/api/administrative-regions/sido?sido=경기도&page=0&size=10` | 시도명으로 검색 (페이징 지원)                        |
-| `GET`       | `/api/administrative-regions/sgg?sgg=김해시&page=0&size=10`   | 시군구명으로 검색 (페이징 지원)                      |
-| `GET`       | `/api/administrative-regions/umd?umd=고덕동&page=0&size=10`   | 읍면동명으로 검색 (페이징 지원)                      |
-| `GET`       | `/api/administrative-regions/ri?ri=서리&page=0&size=10`       | 리명으로 검색 (페이징 지원)                          |
-
-**전체 조회**
-```
-http://localhost:8080/api/administrative-regions?page=0&size=10
-```
-
-**시도명으로 검색**
-```
-http://localhost:8080/api/administrative-regions/sido?sido=경기도&page=0&size=10
-```
-
-**시군구명으로 검색**
-```
-http://localhost:8080/api/administrative-regions/sgg?sgg=김해시&page=0&size=10
-```
-
-**읍면동명으로 검색**
-```
-http://localhost:8080/api/administrative-regions/umd?umd=고덕동&page=0&size=10
-```
-
-**리명으로 검색**
-```
-http://localhost:8080/api/administrative-regions/ri?ri=서리&page=0&size=10
-```
-
 ---
 
 ### 🗺️ 지도 관련 API

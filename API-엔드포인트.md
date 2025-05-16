@@ -109,6 +109,44 @@ http://localhost:8080/api/doctors/U0000206325
 
 --- 
 
+### 🩺 자가진단 API
+#### 🦠 질병 예측
+
+| HTTP Method | 엔드포인트                                | 설명                                                   |
+|-------------|-------------------------------------------|--------------------------------------------------------|
+| `GET`       | `/api/self-diagnosis/natural/mini`        | 자연어 기반 질병 예측 (mini 모델, 쿼리 파라미터 방식) |
+| `POST`      | `/api/self-diagnosis/natural/mini`        | 자연어 기반 질병 예측 (mini 모델, JSON 본문 전달)     |
+| `GET`       | `/api/self-diagnosis/natural/advanced`    | 자연어 기반 질병 예측 (advanced 모델, 쿼리 방식)       |
+| `POST`      | `/api/self-diagnosis/natural/advanced`    | 자연어 기반 질병 예측 (advanced 모델, JSON 본문 전달) |
+
+**GET 방식 (mini 모델)**  
+```bash
+GET http://localhost:8080/api/self-diagnosis/natural/mini?text=재채기가%20나와요&k=3
+```
+
+**POST 방식 (mini 모델)**  
+```bash
+POST http://localhost:8080/api/self-diagnosis/natural/mini
+Content-Type: application/json
+
+"재채기가 나와요"
+```
+
+**GET 방식 (advanced 모델)**  
+```bash
+GET http://localhost:8080/api/self-diagnosis/natural/advanced?text=속이%20메스껍고%20열이%20납니다
+```
+
+**POST 방식 (advanced 모델)**  
+```bash
+POST http://localhost:8080/api/self-diagnosis/natural/advanced
+Content-Type: application/json
+
+"속이 메스껍고 열이 납니다"
+```
+
+---
+
 ### 🗂️ 행정구역 API
 
 | HTTP Method | 엔드포인트                                               | 설명                                                     |

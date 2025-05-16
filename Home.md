@@ -30,8 +30,3 @@
 
 ### **💬 기타**
 - [❓ 자주 묻는 질문 (Q&A)](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EC%9E%90%EC%A3%BC-%EB%AC%BB%EB%8A%94-%EC%A7%88%EB%AC%B8-(Q&A))
-
-## 🚀 실행 방법 (Quick Start)  
-###   
-```bash
-./gradlew bootRun

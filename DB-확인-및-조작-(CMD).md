@@ -1,6 +1,6 @@
 ## 🗃️ DB 확인 및 초기화
 
-### DB 접속
+### ▶️ DB 접속
 
 ```bash
 mysql -h carepick.cxu4scag8p2u.ap-northeast-2.rds.amazonaws.com -P 3306 -u admin -p
@@ -23,7 +23,7 @@ mysql>
 
 ---
 
-### DB 목록 확인 및 특정 DB 선택
+### 🗄️ DB 목록 확인 및 특정 DB 선택
 - 전체 데이터베이스 목록 확인
 
     ```sql
@@ -50,7 +50,7 @@ mysql>
 
 ---
 
-### 테이블 목록 확인 및 특정 테이블 조회
+### 🗂️ 테이블 목록 확인 및 특정 테이블 조회
 
 - 현재 선택된 데이터베이스(`carepick`)의 테이블 목록 확인
 
@@ -108,3 +108,44 @@ mysql>
     ```
 
     - `doctors` 테이블에서 상위 10개 행만 조회
+
+---
+
+### 🗑️ 테이블 삭제 후 재생성
+
+- 외래 키 제약 조건 비활성화
+
+    ```sql
+    set foreign_key_checks = 0;
+    ```
+
+    - 외래 키 제약을 일시적으로 해제하여 테이블 간 참조 관계와 상관없이 삭제 가능
+
+- 테이블 전체 삭제
+
+    ```sql
+    drop table doctors;
+    ```
+
+    - 예시: `doctors` 테이블 삭제  
+    - 다른 테이블도 동일 방식으로 순차 삭제
+
+- 외래 키 제약 조건 재활성화
+
+    ```sql
+    set foreign_key_checks = 1;
+    ```
+
+    - 외래 키 제약을 다시 활성화하여 데이터 정합성 보장
+
+- 테이블 재생성
+
+    Spring Boot에서 다음 설정이 적용되어 있음:
+
+    ```properties
+    spring.jpa.hibernate.ddl-auto=update
+    ```
+
+    - 서버 실행 시 Hibernate가 변경된 엔티티 정보를 기준으로 테이블 자동 생성 또는 수정  
+    - 삭제된 테이블은 애플리케이션 재실행 시 자동으로 재생성됨
+

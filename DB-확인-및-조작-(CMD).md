@@ -140,12 +140,12 @@ mysql>
 
 - 테이블 재생성
 
-    Spring Boot에서 다음 설정이 적용되어 있음:
+    Spring Boot에서 다음 설정이 적용되어 있음
 
     ```properties
     spring.jpa.hibernate.ddl-auto=update
     ```
 
     - 서버 실행 시 Hibernate가 변경된 엔티티 정보를 기준으로 테이블 자동 생성 또는 수정  
-    - 삭제된 테이블은 애플리케이션 재실행 시 자동으로 재생성됨
+    - 따라서 삭제된 테이블은 애플리케이션 재실행 시 자동으로 재생성됨
 

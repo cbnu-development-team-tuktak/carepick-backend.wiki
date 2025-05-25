@@ -11,7 +11,7 @@
 - [🔍 크롤링 방식](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%ED%81%AC%EB%A1%A4%EB%A7%81-%EB%B0%A9%EC%8B%9D)  
 - [🗃️ DB 확인 및 조작 (CMD)](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/DB-%ED%99%95%EC%9D%B8-%EB%B0%8F-%EC%A1%B0%EC%9E%91-(CMD))
 
-### **💿 외부 API 연동**
+### **⚙️ 주요 기능 작동 원리**
 - [🔛 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EC%A3%BC%EC%86%8C%E2%80%90%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98)
 
 ### **📡 API 문서**  

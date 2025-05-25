@@ -13,6 +13,7 @@
 
 ### **⚙️ 주요 기능 작동 원리**
 - [🔛 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EC%A3%BC%EC%86%8C%E2%80%90%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98)
+- [🎓 학력·자격면허 점수 계산](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/학력·자격면허-점수-계산)
 
 ### **📡 API 문서**  
 - [📡 API 엔드포인트](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/API-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8)  

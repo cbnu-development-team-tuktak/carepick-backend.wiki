@@ -12,7 +12,8 @@
 - [🗃️ DB 확인 및 조작 (CMD)](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/DB-%ED%99%95%EC%9D%B8-%EB%B0%8F-%EC%A1%B0%EC%9E%91-(CMD))
 
 ### **⚙️ 주요 기능 작동 원리**
-- [🔛 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/%EC%A3%BC%EC%86%8C%E2%80%90%EC%A2%8C%ED%91%9C-%EB%B3%80%ED%99%98)
+- [🔛 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/주소%E2%80%90좌표-변환)
+- [🏫 전국 의대 순위 저장](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/전국-의대-순위-저장)
 - [🎓 학력·자격면허 점수 계산](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/학력·자격면허-점수-계산)
 
 ### **📡 API 문서**  

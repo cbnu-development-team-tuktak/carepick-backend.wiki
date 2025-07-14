@@ -26,7 +26,8 @@
 - [🔛 주소-좌표 변환](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/주소%E2%80%90좌표-변환)
 - [🏫 전국 의대 순위 저장](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/전국-의대-순위-저장)
 - [🎓 학력·자격면허 점수 계산](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/학력·자격면허-점수-계산)
-- 🗾 행정구역 선택 분기
+- [🗾 행정구역 선택 분기](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/행정구역-선택-분기)
+
 ### **📡 API 문서**  
 - [📡 API 엔드포인트](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/API-%EC%97%94%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8)  
 - [📩 DTO 형식](https://github.com/cbnu-development-team-tuktak/carepick-backend/wiki/DTO-%ED%98%95%EC%8B%9D)

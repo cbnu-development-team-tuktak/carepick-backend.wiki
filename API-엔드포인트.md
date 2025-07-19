@@ -149,35 +149,78 @@ http://localhost:8080/api/diseases/search/specialty?specialty=내과&page=0&size
 
 | HTTP Method | 엔드포인트                                               | 설명                                                     |
 |-------------|----------------------------------------------------------|----------------------------------------------------------|
-| `GET`       | `/api/administrative-regions`                            | 전체 행정구역 목록 조회 (페이징 지원)                   |
-| `GET`       | `/api/administrative-regions/sido?sido=경기도&page=0&size=10` | 시도명으로 검색 (페이징 지원)                        |
-| `GET`       | `/api/administrative-regions/sgg?sgg=김해시&page=0&size=10`   | 시군구명으로 검색 (페이징 지원)                      |
-| `GET`       | `/api/administrative-regions/umd?umd=고덕동&page=0&size=10`   | 읍면동명으로 검색 (페이징 지원)                      |
-| `GET`       | `/api/administrative-regions/ri?ri=서리&page=0&size=10`       | 리명으로 검색 (페이징 지원)                          |
+| `GET`       | `/api/administrative-regions/crawl/sido`                | 시도 목록을 크롤링하여 CSV로 저장                        |
+| `GET`       | `/api/administrative-regions/crawl/sgg`                 | 시군구 목록을 크롤링하여 CSV로 저장                      |
+| `GET`       | `/api/administrative-regions/crawl/umd`                 | 읍면동 목록을 크롤링하여 CSV로 저장                      |
+| `GET`       | `/api/administrative-regions/clear`                     | 모든 행정구역 데이터를 삭제                              |
+| `GET`       | `/api/administrative-regions/sido/save`                 | 시도 목록을 CSV에서 읽어 DB에 저장                        |
+| `GET`       | `/api/administrative-regions/sgg/save`                  | 시군구 목록을 CSV에서 읽어 DB에 저장                      |
+| `GET`       | `/api/administrative-regions/umd/save`                  | 읍면동 목록을 CSV에서 읽어 DB에 저장                      |
+| `GET`       | `/api/administrative-regions/sidos?page=0&size=10`      | 전국 시/도 상세 목록 조회 (페이징 지원)                   |
+| `GET`       | `/api/administrative-regions/sggs?page=0&size=10`       | 전국 시/군/구 상세 목록 조회 (페이징 지원)                |
+| `GET`       | `/api/administrative-regions/umds?page=0&size=10`       | 전국 읍/면/동 상세 목록 조회 (페이징 지원)                |
+| `GET`       | `/api/administrative-regions/sggs/by-sido?sido=서울특별시&page=0&size=10` | 특정 시/도의 시군구 목록 조회 (페이징 지원)   |
+| `GET`       | `/api/administrative-regions/umds/by-sgg?sgg=강남구&page=0&size=10`     | 특정 시군구의 읍면동 목록 조회 (페이징 지원) |
 
-**전체 조회**
-```
-http://localhost:8080/api/administrative-regions?page=0&size=10
-```
 
-**시도명으로 검색**
+**시도 목록 크롤링**
 ```
-http://localhost:8080/api/administrative-regions/sido?sido=경기도&page=0&size=10
-```
-
-**시군구명으로 검색**
-```
-http://localhost:8080/api/administrative-regions/sgg?sgg=김해시&page=0&size=10
+GET http://localhost:8080/api/administrative-regions/crawl/sido
 ```
 
-**읍면동명으로 검색**
+**시군구 목록 크롤링**
 ```
-http://localhost:8080/api/administrative-regions/umd?umd=고덕동&page=0&size=10
+GET http://localhost:8080/api/administrative-regions/crawl/sgg
 ```
 
-**리명으로 검색**
+**읍면동 목록 크롤링**
 ```
-http://localhost:8080/api/administrative-regions/ri?ri=서리&page=0&size=10
+GET http://localhost:8080/api/administrative-regions/crawl/umd
+```
+
+**모든 행정구역 삭제**
+```
+GET http://localhost:8080/api/administrative-regions/clear
+```
+
+**시도 CSV 저장**
+```
+GET http://localhost:8080/api/administrative-regions/sido/save
+```
+
+**시군구 CSV 저장**
+```
+GET http://localhost:8080/api/administrative-regions/sgg/save
+```
+
+**읍면동 CSV 저장**
+```
+GET http://localhost:8080/api/administrative-regions/umd/save
+```
+
+**전국 시/도 목록 조회**
+```
+GET http://localhost:8080/api/administrative-regions/sidos?page=0&size=10
+```
+
+**전국 시/군/구 목록 조회**
+```
+GET http://localhost:8080/api/administrative-regions/sggs?page=0&size=10
+```
+
+**전국 읍/면/동 목록 조회**
+```
+GET http://localhost:8080/api/administrative-regions/umds?page=0&size=10
+```
+
+**특정 시도의 시군구 목록**
+```
+GET http://localhost:8080/api/administrative-regions/sggs/by-sido?sido=서울특별시&page=0&size=10
+```
+
+**특정 시군구의 읍면동 목록**
+```
+GET http://localhost:8080/api/administrative-regions/umds/by-sgg?sgg=강남구&page=0&size=10
 ```
 
 ---
@@ -250,5 +293,3 @@ http://localhost:8080/api/backup/files
 ```bash
 http://localhost:8080/api/backup/database
 ```
-
-
